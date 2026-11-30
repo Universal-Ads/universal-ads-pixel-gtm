@@ -45,6 +45,7 @@ Before configuring this template, you must:
 | Schedule Appointment | `schedule_appointment` |
 | Sign In | `sign_in` |
 | Sign Up | `sign_up` |
+| Lead | `lead` |
 | Start Trial | `start_trial` |
 | View Cart | `view_cart` |
 | Wish List | `wish_list` |

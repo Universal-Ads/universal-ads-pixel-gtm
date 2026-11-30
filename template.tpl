@@ -107,6 +107,10 @@ ___TEMPLATE_PARAMETERS___
         "displayValue": "Sign Up"
       },
       {
+        "value": "lead",
+        "displayValue": "Lead"
+      },
+      {
         "value": "start_trial",
         "displayValue": "Start Trial"
       },
@@ -1021,6 +1025,40 @@ scenarios:
     assertThat(injectUrls[1].indexOf('uap-gtm-patch.js')).isGreaterThan(-1);
     assertThat(callPaths.indexOf('pubSuite.startWithConfig') > -1).isFalse();
     assertThat(callPaths.indexOf('pubSuite.sendConversion') > -1).isFalse();
+- name: Test 9 — Lead event type sends lead
+  code: |-
+    var sendArgs = [];
+
+    mock('makeString', function(v) { return (v === undefined || v === null) ? '' : ('' + v); });
+    mock('getType', function(v) { return (v && typeof v === 'object') ? 'object' : typeof v; });
+    mock('logToConsole', function() {});
+
+    mock('copyFromWindow', function(key) {
+      if (key === 'pubSuite.startWithConfig') return function() {};
+      if (key === 'pubSuite.sendConversion') return function() {};
+      if (key === '__uapx_started_v3') return false;
+      if (key === '__uapx_patched_v3') return true;
+      return undefined;
+    });
+
+    mock('injectScript', function(url, onSuccess, onFailure, cacheKey) { onSuccess(); });
+    mock('callInWindow', function(path, a) {
+      if (path === 'pubSuite.sendConversion') sendArgs.push(a);
+    });
+    mock('setInWindow', function() {});
+
+    runCode({
+      productId: 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',
+      accessToken: 'TOKEN123',
+      eventType: 'lead',
+      fireAutoPageViewOnInit: false,
+      eventParamsTable: [],
+      gtmOnSuccess: function() {},
+      gtmOnFailure: function() {}
+    });
+
+    assertThat(sendArgs.length).isEqualTo(1);
+    assertThat(sendArgs[0]).isEqualTo('lead');
 
 
 ___NOTES___
