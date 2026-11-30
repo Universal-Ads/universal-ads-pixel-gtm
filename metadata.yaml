@@ -15,5 +15,7 @@
 homepage: "https://www.universalads.com"
 documentation: "https://help.universalads.com/hc/en-us/articles/32171139174043-How-to-Install-the-Pixel"
 versions:
+  - sha: c98f5c81647ab7e8498c9c0b3947eada92b29a31
+    changeNotes: Added Lead event type.
   - sha: 051a0c2d0bd31ad45721f89cf00edff2333ca715
     changeNotes: Initial version of Universal Ads Pixel Template.
